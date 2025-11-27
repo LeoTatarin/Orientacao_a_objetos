@@ -7,7 +7,16 @@ function Pessoa(nome) {
 
 function Funcionario(nome, cargo, salario) {
     this.cargo = cargo;
-    this.salario = salario;
+    // this.salario = salario;
+    let _salario = salario;
+
+    this.getSalario = function() { /*recebe informacao privada*/
+        return `O salario de ${this.nome} é ${_salario}`;
+    }
+
+    this.setSalario = function(valor) { /*edita informação privada*/
+        _salario = valor;
+    }
 
     this.dizCargo = function() {
         console.log(this.cargo);
@@ -21,4 +30,6 @@ const pessoa = new Pessoa("gian");
 funcionario1.dizOi();
 funcionario1.dizCargo();
 
+funcionario1.setSalario(7000);
 
+console.log(funcionario1.getSalario())
