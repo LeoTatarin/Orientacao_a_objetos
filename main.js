@@ -48,10 +48,30 @@ const pessoa = {
     conhecimentos: conhecimentos,
 }
 
-console.log(typeof nome);
-console.log(typeof idade);
-console.log(typeof ehMaiorDeIdade);
-console.log(typeof conhecimentos);
-console.log(typeof pessoa);
 
-console.log(carroDaMaria2 instanceof Carro)
+function exibeAtributo(nomeAtributo) {
+    console.log(pessoa[nomeAtributo])
+}
+
+exibeAtributo('nome');
+
+pessoa.sobrenome = null;
+
+Object.freeze(pessoa); /* nao permite que const objeto seja alterado*/
+
+pessoa.nome = 'joao';
+
+if (pessoa.sobrenome) { /*considera null e undefined como se não existisse */
+    console.log("a pessoa tem um sobrenome")
+}
+
+if ('sobrenome' in pessoa) { /*identifica null ou undefined */
+    console.log('tem sobrenome');
+}
+
+console.log(pessoa.nome)
+console.log(pessoa['nome'])
+
+console.log(Object.keys(pessoa)); /* retorno atributos do objeto */
+console.log(Object.keys(pessoa).length); /* comprimento do vetor objeto */
+console.log(Object.values(pessoa)); /* retorna valores de cada atributo */
