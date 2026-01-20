@@ -7,6 +7,7 @@ const carroDoJoao = { /*objeto literal */
         console.log("vruum");
     }
 }
+console.log(carroDoJoao.anoFabricacao);
 
 const carroDaMaria =  {
     modelo: 'Ka',
